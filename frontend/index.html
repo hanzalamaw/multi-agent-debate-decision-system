@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conclave — Multi-Agent Decision Chamber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="gl"></canvas><div id="labels"></div><div class="vignette"></div><div class="grain"></div><div id="cur"></div>
+
+<div id="intro"><div class="intro-in"><p class="eyebrow">Multi-Agent Decision Chamber</p><h1 id="logo">CONCLAVE</h1>
+<p class="tag">Eight minds. One decision.</p><button class="btn" id="enter"><span>Enter the chamber</span></button></div></div>
+
+<header><div class="brand">Conclave<i></i><small>decision chamber</small></div>
+<nav><button data-v="chamber" class="on">Chamber</button><button data-v="archive">Archive</button><button data-v="reports">Reports</button><button data-v="lab">Laboratory</button></nav>
+<div id="status" class="pill"><b></b><span>connecting…</span></div></header>
+
+<aside id="left" class="panel"><p class="eyebrow">The Question</p>
+<input id="title" placeholder="What are you deciding?" maxlength="120">
+<textarea id="desc" rows="3" placeholder="Context, constraints, what worries you…" maxlength="2000"></textarea>
+<label>Options <em>(2–4, press Enter)</em></label><div id="chips" class="chips"><input id="optin" placeholder="Add an option"></div>
+<label>Voice</label><div class="seg" id="mode"><button class="on" data-m="template">Template</button><button data-m="llm">Ollama LLM</button></div>
+<details><summary>Algorithm settings</summary>
+<div class="grid2"><div><label>Model</label><input id="model" value="llama3.1:8b"></div><div><label>Seed</label><input id="seed" type="number" value="7"></div>
+<div><label>Classifier</label><select id="clf"><option value="nb">Naive Bayes</option><option value="lr">Logistic reg.</option></select></div>
+<div><label>CSP solver</label><select id="csp"><option value="mrv_fc_ac3">MRV+FC+AC-3</option><option value="mrv_fc">MRV+FC</option><option value="backtracking">Backtracking</option><option value="min_conflicts">Min-conflicts</option></select></div>
+<div><label>Stress-test</label><select id="adv"><option value="alphabeta">Alpha-beta</option><option value="minimax">Minimax</option><option value="expectimax">Expectimax</option></select></div>
+<div><label>Planner</label><select id="srch"><option value="astar">A*</option><option value="ucs">UCS</option><option value="greedy">Greedy</option><option value="bfs">BFS</option></select></div>
+<div><label>Heuristic</label><select id="heur"><option value="max">max(h1,h2)</option><option value="h1">h1 cheapest</option><option value="h2">h2 critical path</option></select></div>
+<div><label>Peer ratings</label><select id="rate"><option value="1">On</option><option value="0">Off</option></select></div></div></details>
+<button class="btn solid" id="go"><span>Convene the chamber</span></button><button class="link" id="ex">Try an example</button></aside>
+
+<aside id="right" class="panel"><p class="eyebrow">Proceedings</p><div id="feed"><p class="hint">The chamber is quiet. Pose a question to begin.</p></div></aside>
+<div id="track"></div>
+<section id="sheet" class="sheet"><button class="x" id="sx">×</button><div id="sbody"></div></section>
+<script type="module" src="app.js"></script></body></html>
